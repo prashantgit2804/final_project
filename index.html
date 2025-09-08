@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Career Guide - Home</title>
+    <link rel="stylesheet" href="css/styles.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Roboto', sans-serif;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .main-header {
+            background-color: #002b64;
+            color: white;
+            padding: 20px 0;
+        }
+
+        .nav-links a.active,
+        .nav-links a:hover {
+            border-bottom: 2px solid #38bdf8;
+
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 20px;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+        }
+
+        .hero-slider {
+            position: relative;
+            overflow: hidden;
+            height: max-content;
+            background: #f2f6ff;
+        }
+
+        .hero-slide {
+            display: none;
+            padding: 60px 20px;
+            align-items: center;
+            justify-content: space-between;
+            animation: fade 1s ease-in-out;
+        }
+
+        .hero-slide.active {
+            display: flex;
+            flex-direction: row;
+            flex-wrap: wrap;
+        }
+
+        .hero-text {
+            flex: 1 1 50%;
+            max-width: 600px;
+        }
+
+        .hero-image img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 30px;
+        }
+
+        .btn-primary {
+            background-color: #002b64;
+            color: white;
+            padding: 12px 24px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            display: inline-block;
+            margin-top: 15px;
+        }
+
+        .slide-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background-color: rgba(0, 43, 100, 0.7);
+            color: white;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            padding: 12px;
+            z-index: 100;
+            border-radius: 50%;
+        }
+
+        .slide-btn.prev {
+            left: 10px;
+        }
+
+        .slide-btn.next {
+            right: 10px;
+        }
+
+        /* testimols */
+        .testimonials {
+            background-color: #f9f9f9;
+            padding: 60px 20px;
+            text-align: center;
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            padding: 20px;
+            margin-top: 30px;
+        }
+
+        .testimonial-card {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            font-style: italic;
+        }
+
+        .testimonial-card h5 {
+            margin-top: 15px;
+            font-weight: bold;
+            color: #002b64;
+        }
+
+        .testimonial-card p {
+            color: #002b64;
+        }
+
+        @media (max-width: 576px) {
+            .testimonials {
+                padding: 40px 10px;
+            }
+
+            .testimonials .section-title {
+                font-size: 1.5rem;
+            }
+
+            .testimonial-card {
+                padding: 18px;
+                font-size: 0.95rem;
+            }
+
+            .testimonial-card h5 {
+                font-size: 0.9rem;
+            }
+        }
+
+        /* Tablet view */
+        @media (min-width: 768px) and (max-width: 991px) {
+            .testimonials-grid {
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 20px;
+            }
+
+            .testimonial-card {
+                flex: 0 1 45%;
+                /* Two cards per row */
+            }
+
+            /* Make the last testimonial centered */
+            .testimonial-card:last-child {
+                flex: 0 1 80%;
+                max-width: 500px;
+                margin: 0 auto;
+            }
+        }
+
+
+        /* FAQ Section */
+        .faq {
+            background-color: #f9f9f9;
+            padding: 60px 20px;
+        }
+
+        .faq .section-title {
+            text-align: center;
+            font-size: 2rem;
+            font-weight: bold;
+            color: #002b64;
+            margin-bottom: 30px;
+        }
+
+        /* FAQ Item */
+        .faq-item {
+            background: #ffffff;
+            padding: 20px;
+            margin-bottom: 15px;
+            border-radius: 12px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .faq-item:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.12);
+        }
+
+        .faq-item h4 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #002b64;
+            margin-bottom: 8px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+        }
+
+        .faq-item h4::before {
+            content: "➤";
+            margin-right: 8px;
+            font-size: 1rem;
+            color: #38bdf8;
+        }
+
+        .faq-item p {
+            font-size: 1rem;
+            color: #444;
+            line-height: 1.6;
+        }
+
+        /* ✅ Responsive Adjustments */
+
+        /* Tablet (≤ 992px) */
+        @media (max-width: 992px) {
+            .faq {
+                padding: 50px 15px;
+            }
+
+            .faq .section-title {
+                font-size: 1.75rem;
+            }
+
+            .faq-item {
+                padding: 18px;
+            }
+
+            .faq-item h4 {
+                font-size: 1.1rem;
+            }
+
+            .faq-item p {
+                font-size: 0.95rem;
+            }
+        }
+
+        /* Mobile (≤ 576px) */
+        @media (max-width: 576px) {
+            .faq {
+                padding: 40px 12px;
+            }
+
+            .faq .section-title {
+                font-size: 1.5rem;
+            }
+
+            .faq-item {
+                padding: 15px;
+                margin-bottom: 12px;
+            }
+
+            .faq-item h4 {
+                font-size: 1rem;
+            }
+
+            .faq-item h4::before {
+                font-size: 0.9rem;
+            }
+
+            .faq-item p {
+                font-size: 0.9rem;
+                line-height: 1.5;
+            }
+        }
+
+
+        /* Call-to-Action Section */
+        .cta-banner {
+            background: linear-gradient(135deg, #002b64, #005fa3);
+            color: #ffffff;
+            text-align: center;
+            padding: 70px 20px;
+            border-radius: 15px;
+            margin: 60px 20px;
+            box-shadow: 0 6px 14px rgba(0, 0, 0, 0.15);
+        }
+
+        .cta-banner h2 {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .cta-banner p {
+            font-size: 1.1rem;
+            margin-bottom: 25px;
+            line-height: 1.6;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .cta-banner .btn-primary {
+            background-color: #38bdf8;
+            color: #002b64;
+            padding: 14px 28px;
+            border-radius: 8px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: inline-block;
+        }
+
+        .cta-banner .btn-primary:hover {
+            background-color: #ffffff;
+            color: #002b64;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .cta-banner {
+                padding: 50px 15px;
+                margin: 40px 15px;
+            }
+
+            .cta-banner h2 {
+                font-size: 1.6rem;
+            }
+
+            .cta-banner p {
+                font-size: 1rem;
+            }
+
+            .cta-banner .btn-primary {
+                padding: 12px 22px;
+                font-size: 0.95rem;
+            }
+        }
+
+
+
+        @keyframes fade {
+            from {
+                opacity: 0.4;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+
+        .nav-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        @media (max-width: 768px) {
+            .nav-container {
+                flex-wrap: wrap;
+            }
+
+            .nav-toggle {
+                display: block;
+            }
+
+            .nav {
+                width: 100%;
+            }
+
+            .nav-links {
+                flex-direction: column;
+                gap: 10px;
+                display: none;
+                margin-top: 10px;
+                padding: 0;
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="main-header">
+        <div class="container nav-container">
+            <h1 class="logo">What's Next ?</h1>
+            <button class="nav-toggle" aria-label="Toggle navigation">
+                <i class="fas fa-bars"></i>
+            </button>
+            <nav class="nav">
+                <ul class="nav-links">
+                    <li><a href="/index.html">Home</a></li>
+                    <li><a href="/about.html">About us</a></li>
+                    <li><a href="/contact.html">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+
+    <!-- Hero Section -->
+
+    <!-- Header -->
+
+
+    <!-- Hero Section with Carousel -->
+    <section class="hero">
+        <div class="hero-slider">
+            <div class="hero-slide active">
+                <div class="container hero-content">
+                    <div class="hero-text">
+                        <h2>Discover Your Ideal Career Path</h2>
+                        <p>Explore career options, take expert-guided psychometric tests, and get matched with the
+                            perfect field.</p>
+                        <a href="#" class="btn-primary">Start Now</a>
+                    </div>
+                    <div class="hero-image">
+                        <img src="images/pexels-mikhail-nilov-7988218.jpg" alt="Career guidance" />
+                    </div>
+                </div>
+            </div>
+
+            <div class="hero-slide">
+                <div class="container hero-content">
+                    <div class="hero-text">
+                        <h2>Choose the Right Stream After 10th</h2>
+                        <p>Use scientific stream selector tests to decide your academic direction confidently.</p>
+                        <a href="#" class="btn-primary">Take the Test</a>
+                    </div>
+                    <div class="hero-image">
+                        <img src="images/1000_F_1507039762_Wl069TdvuxjY3C2aEK5bpXMBFeBLo3NO.jpg"
+                            alt="Stream Selector" />
+                    </div>
+                </div>
+            </div>
+
+            <div class="hero-slide">
+                <div class="container hero-content">
+                    <div class="hero-text">
+                        <h2>Talk to Our Career Experts</h2>
+                        <p>Get 1-on-1 guidance from industry professionals with decades of experience.</p>
+                        <a href="#" class="btn-primary">Book a Session</a>
+                    </div>
+                    <div class="hero-image">
+                        <img src="images/expert1.png" alt="Expert Guidance" />
+                    </div>
+                </div>
+            </div>
+
+            <!-- Navigation -->
+            <button class="slide-btn prev">&#10094;</button>
+            <button class="slide-btn next">&#10095;</button>
+        </div>
+    </section>
+
+    <!-- Other sections (features, programs, experts, footer) remain unchanged -->
+    <!-- You can paste your Features, Programs, Experts and Footer code here -->
+
+    <script>
+        const slides = document.querySelectorAll('.hero-slide');
+        const prevBtn = document.querySelector('.slide-btn.prev');
+        const nextBtn = document.querySelector('.slide-btn.next');
+        let currentSlide = 0;
+
+        function showSlide(index) {
+            slides.forEach(slide => slide.classList.remove('active'));
+            slides[index].classList.add('active');
+        }
+
+        function nextSlide() {
+            currentSlide = (currentSlide + 1) % slides.length;
+            showSlide(currentSlide);
+        }
+
+        function prevSlide() {
+            currentSlide = (currentSlide - 1 + slides.length) % slides.length;
+            showSlide(currentSlide);
+        }
+
+        nextBtn.addEventListener('click', nextSlide);
+        prevBtn.addEventListener('click', prevSlide);
+
+        // Optional auto-slide every 5 seconds
+        setInterval(nextSlide, 5000);
+
+        const navToggle = document.querySelector('.nav-toggle');
+        const navLinks = document.querySelector('.nav-links');
+
+        navToggle.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+    </script>
+</body>
+
+</html>
+
+
+<!-- Features Section -->
+<section class="features">
+    <div class="container">
+        <h2 class="section-title">What We Offer</h2>
+        <h4>&nbsp;</h4>
+        <div class="feature-grid">
+            <div class="feature-card">
+                <img src="images/counselling.webp" alt="Icon 1" />
+                <h4>Career Counselling</h4>
+                <p>Connect with experienced counselors to guide your career journey.</p>
+            </div>
+            <div class="feature-card">
+                <img src="images/psychometric_tests.png" alt="Icon 2" />
+                <h4>Psychometric Tests</h4>
+                <p>Scientifically backed tests to assess aptitude, personality and interests.</p>
+            </div>
+            <div class="feature-card">
+                <img src="images/stream.jpg" alt="Icon 3" />
+                <h4>Psychometric Stream Selector</h4>
+                <p>A scientifically proven stream selector test for students to choose stream after 10th class.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<!-- Career Programs Section -->
+<section class="career-programs">
+
+    <div class="container2">
+        <h2 class="section-title">Our Programs</h2>
+        <div class="program-icons">
+
+        </div>
+
+        <div class="program-columns">
+            <div class="program-column">
+                <h4>&nbsp;</h4>
+                <div class="program-icons">
+                    <div class="program-icon">
+                        <img src="images/student.png" alt="Students Icon" />
+                        <h3>For Students</h3>
+                    </div>
+                </div>
+                <h5>Class 8-9</h5>
+                <p class="subtitle">Stream & Subject Selection</p>
+                <p>Advanced assessment & personalised guidance to help you select the perfect stream and subjects that
+                    align you to the right careers.</p>
+                <a href="#">View Program Details</a>
+
+                <h4>EXPERIENTIAL CAREER PROGRAMS</h4>
+                <h5>Virtual Internship Program</h5>
+                <p>Experiential, immersive self-paced program that helps students experience different careers and gives
+                    them practical exposure to these careers.</p>
+                <a href="#">View Program Details</a>
+            </div>
+
+            <div class="program-column">
+
+                <h4>&nbsp;</h4>
+                <div class="program-icons">
+                    <div class="program-icon">
+                        <img src="images/teacher.png" alt="Institutions Icon" />
+                        <h3>For Institutions</h3>
+                    </div>
+                </div>
+                <h5>Class 10-12</h5>
+                <p class="subtitle">Career Selection & Planning</p>
+                <p>Expert guidance & 5-dimensional assessment to help you discover your perfect career and choose the
+                    right course and college.</p>
+                <a href="#">View Program Details</a>
+
+                <h4>COLLEGE APPLICATION PROGRAMS</h4>
+                <h5>Overseas Application</h5>
+                <p>End-to-end overseas admissions guidance to help you build the perfect applications for your target
+                    universities.</p>
+                <a href="#">View Program Details</a>
+            </div>
+
+            <div class="program-column">
+                <h4>&nbsp;</h4>
+                <div class="program-icons">
+                    <div class="program-icon">
+                        <img src="images/working_proffesional.png" alt="Professionals Icon" />
+                        <h3>For Career Professionals</h3>
+                    </div>
+                </div>
+                <h5>College and Graduates</h5>
+                <p class="subtitle">Career Selection & Development</p>
+                <p>5-dimensional assessment & superior guidance to help you discover your perfect career and choose the
+                    best next step.</p>
+                <a href="#">View Program Details</a>
+
+                <h4>&nbsp;</h4>
+                <h5>Liberal Arts Application</h5>
+                <p>Comprehensive guidance and personalised application development for admissions to Liberal Arts
+                    programs.</p>
+                <a href="#">View Program Details</a>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- FAQ Section -->
+<section class="faq">
+    <div class="container3">
+        <h2 class="section-title">Frequently Asked Questions</h2>
+        <div class="faq-item">
+            <h4>❓ What is a psychometric test?</h4>
+            <p>It is a scientifically designed test to assess your aptitude, personality, and interests to guide your
+                career path.</p>
+        </div>
+        <div class="faq-item">
+            <h4>❓ Who can take these tests?</h4>
+            <p>Our tests are suitable for students from Class 8 onwards, as well as college students and professionals.
+            </p>
+        </div>
+        <div class="faq-item">
+            <h4>❓ Do I get personal guidance after the test?</h4>
+            <p>Yes! Every student gets 1-on-1 counseling with our certified career experts.</p>
+        </div>
+    </div>
+</section>
+<!-- Call-to-Action Section -->
+<section class="cta-banner">
+    <div class="container2">
+        <h2>Ready to Shape Your Future?</h2>
+        <p>Take the first step today and discover your ideal career path with expert guidance.</p>
+        <a href="#" class="btn-primary">Book a Free Counseling Session</a>
+    </div>
+</section>
+
+<!-- Testimonials Section -->
+<section class="testimonials">
+    <div class="container3">
+        <h2 class="section-title">What Our Students Say</h2>
+        <div class="testimonials-grid">
+            <div class="testimonial-card">
+                <p>"Thanks to What's Next?, I found the right stream after my 10th class. The counseling sessions were
+                    amazing!"</p>
+                <h5>- Ananya Sharma</h5>
+            </div>
+            <div class="testimonial-card">
+                <p>"The psychometric tests really helped me understand my strengths. I’m now confident about my future
+                    career path."</p>
+                <h5>- Rohit Mehta</h5>
+            </div>
+            <div class="testimonial-card">
+                <p>"I got personalized guidance for my college applications. Today, I’m studying at my dream
+                    university!"</p>
+                <h5>- Priya Desai</h5>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section>
+    <footer class="main-footer">
+        <div class="container footer-content">
+            <div class="social-icons">
+                <h3>Follow Us</h3>
+                <a href="#" class="whatsapp" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                <a href="#" class="facebook" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" class="instagram" title="Instagram"><i class="fab fa-instagram"></i></a>
+            </div>
+            <div class="social-icons">
+                <h3>Contact Us</h3>
+                <p><i class="fas fa-envelope"></i> support@careerguide.com</p>
+                <p><i class="fas fa-phone-alt"></i> +91-9999999999</p>
+            </div>
+            <div class="social-icons">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="#">FAQs</a></li>
+                    <li><a href="#">Support</a></li>
+                    <li><a href="#">Terms of Service</a></li>
+                </ul>
+
+            </div>
+        </div>
+        <div class="slogan">
+            <p>"We help you make smart, informed decisions to build a successful and meaningful career — with expert
+                guidance you can trust."</p>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 What's Next?. All rights reserved.</p>
+        </div>
+    </footer>
+</section>
+</body>
+
+</html>
